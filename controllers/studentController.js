@@ -2,6 +2,7 @@ const Student = require("../models/Student");
 
 // POST /api/students → নতুন student বানাও
 exports.createStudent = async (req, res) => {
+  console.log("Request Body:", req.body);
   try {
     const student = await Student.create(req.body);
     res.status(201).json(student);
