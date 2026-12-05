@@ -1,13 +1,18 @@
+require("dotenv").config();
+
 const mongoose = require("mongoose");
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const connectDB = async () => {
-  try {
-    await mongoose.connect("mongodb+srv://nodedemon9_db_user:hyw9474b1mRL3Tqx@cluster0.wjvso2b.mongodb.net/");
-    console.log("MongoDB connected");
-  } catch (error) {
-    console.log("MongoDB connection failed:", error.message);
-    process.exit(1); // connect না হলে server বন্ধ
-  }
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("MongoDB connected");
+    } catch (error) {
+        console.log("MongoDB connection failed:", error.message);
+        process.exit(1);
+    }
 };
 
 module.exports = connectDB;
